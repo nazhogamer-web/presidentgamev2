@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="World President">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>WORLD PRESIDENT</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#17263d;--line:#263852;--muted:#8ea2bd;--text:#eef4fc;--blue:#4c91e8;--cyan:#5bc0d9;--green:#38c996;--red:#ed737c;--gold:#e7bd68;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14243b 0,#0b1220 52%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:18px 18px 96px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.14em;font-size:13px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#3478c8,#64c7d8);display:grid;place-items:center;color:#061222;font-weight:900}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}.topright{color:var(--muted);font-size:12px}.screen{display:none}.screen.active{display:block}.hero{padding:28px 0 22px}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.04;letter-spacing:-.04em;margin:8px 0 12px}.hero p{max-width:620px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(23,38,61,.96),rgba(17,29,47,.96));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 32px #0002}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.card h2,.card h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#a9bad0;font-weight:700}.field input,.field select{width:100%;background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:white;font-weight:800;box-shadow:0 7px 20px #3478c833}.btn.secondary{background:#20334e;color:#dbe8f8;border:1px solid #314966;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:#c8d6e8;box-shadow:none}.btn:disabled{opacity:.35;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.country-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:12px}.country{background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left;color:var(--text)}.country.selected{border-color:var(--cyan);background:#17324a;box-shadow:inset 0 0 0 1px var(--cyan)}.flag{font-size:24px;display:block;margin-bottom:5px}.country b{display:block}.country small{color:var(--muted)}.metric{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.metric strong{font-size:26px;letter-spacing:-.04em}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:#b8c8dc}.bar{height:7px;border-radius:10px;background:#263750;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1220ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:none;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:var(--muted);padding:7px 13px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.nav button.active{color:var(--cyan)}.nav span{font-size:18px}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#0c1728;border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.list{display:flex;flex-direction:column;gap:9px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #263852}.rowitem:last-child{border:0}.choice{background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}.choice p{color:var(--muted);font-size:12px;margin:4px 0 10px}.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#203d56;border:1px solid #47728f;border-radius:12px;padding:10px 15px;z-index:20;display:none;box-shadow:0 10px 30px #0006}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2c2a24;border-radius:0 10px 10px 0;color:#e7d7b1;font-size:12px}.chart{height:110px;display:flex;align-items:end;gap:7px;padding-top:12px}.chart i{flex:1;background:linear-gradient(0deg,#3478c8,#5bc0d9);border-radius:5px 5px 0 0;min-height:5px;opacity:.9}.hidden{display:none!important}.bigflag{font-size:38px}.divider{height:1px;background:var(--line);margin:15px 0}
+@media(max-width:700px){.app{padding:14px 13px 100px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.statgrid{grid-template-columns:repeat(2,1fr)}.topright{display:none}.hero{padding-top:17px}.card{padding:15px}.nav{display:flex}.top{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="top"><div class="brand"><div class="brandmark">WP</div><div>WORLD<br>PRESIDENT</div></div><div class="topright">SIMULADOR PRESIDENCIAL · EDICIÓN 0.1</div></header>
+
+<section id="setup" class="screen active">
+ <div class="hero"><div class="eyebrow">Tu carrera política comienza aquí</div><h1>El poder se gana<br>en las urnas.</h1><p>Construye tu candidatura, recorre el país y convence a los ciudadanos. Cada decisión afecta tu oportunidad de llegar a la presidencia.</p></div>
+ <div class="grid">
+  <div class="card span-7"><div class="eyebrow">01 · País</div><h2>Selecciona tu nación</h2><p class="small">Podrás interactuar con todos los países del mundo más adelante.</p><div id="countryChoices" class="country-grid"></div></div>
+  <div class="card span-5"><div class="eyebrow">02 · Candidato</div><h2>Tu identidad política</h2>
+   <div class="field"><label>Nombre del candidato</label><input id="candidateName" maxlength="32" value="Alex Rivera" placeholder="Nombre y apellido"></div>
+   <div class="field"><label>Partido político</label><input id="partyName" maxlength="32" value="Movimiento Nacional" placeholder="Nombre del partido"></div>
+   <div class="field"><label>Edad</label><input id="candidateAge" type="number" min="18" max="90" value="42"></div>
+   <div class="field"><label>Perfil político</label><select id="candidateProfile"><option value="moderate">Moderado · busca acuerdos</option><option value="reformist">Reformista · impulsa cambios</option><option value="conservative">Conservador · prioriza estabilidad</option><option value="populist">Popular · conecta con la ciudadanía</option></select></div>
+   <div class="notice">En esta primera versión, la elección se resuelve mediante una simulación de campaña. La personalización visual avanzada del personaje llegará en una siguiente etapa.</div>
+   <div class="actions"><button class="btn" id="startCampaign">Comenzar campaña →</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="campaign" class="screen">
+ <div class="hero"><div class="eyebrow">Campaña presidencial</div><h1 id="campaignTitle">La carrera hacia la presidencia</h1><p id="campaignIntro"></p></div>
+ <div class="grid">
+  <div class="card span-8"><div class="metric"><div><div class="label">Intención de voto estimada</div><strong id="voteShare">32%</strong></div><span class="pill" id="daysLeft">30 días para votar</span></div><div class="bar"><i id="voteBar" style="width:32%"></i></div><div class="divider"></div><div class="statgrid"><div class="stat"><small>Popularidad</small><strong id="popularity">48%</strong></div><div class="stat"><small>Confianza</small><strong id="trust">45%</strong></div><div class="stat"><small>Fondos campaña</small><strong id="funds">$2.0M</strong></div><div class="stat"><small>Voluntarios</small><strong id="volunteers">1.200</strong></div></div><h3 style="margin-top:20px">Agenda de campaña</h3><div id="campaignActions" class="grid"></div></div>
+  <div class="card span-4"><div class="eyebrow">Pulso nacional</div><h3 id="countryName"></h3><div id="countryFlag" class="bigflag"></div><div class="rowitem"><span class="muted">Economía</span><b id="econMood">Estable</b></div><div class="rowitem"><span class="muted">Seguridad</span><b id="securityMood">Media</b></div><div class="rowitem"><span class="muted">Desempleo</span><b id="unemploymentMood">7,2%</b></div><div class="rowitem"><span class="muted">Participación esperada</span><b>68%</b></div><div class="notice" style="margin-top:14px">Las encuestas son estimaciones del modelo del juego, no datos reales.</div><button class="btn secondary" id="advanceDay" style="width:100%;margin-top:13px">Avanzar 1 día</button><button class="btn" id="holdElection" style="width:100%;margin-top:9px">Celebrar elecciones</button></div>
+ </div>
+</section>
+
+<section id="dashboard" class="screen">
+ <div class="hero"><div class="eyebrow">Despacho presidencial · Primer mandato</div><h1 id="presidentGreeting">Bienvenido, presidente.</h1><p id="presidentSub"></p></div>
+ <div class="grid">
+  <div class="card span-12"><div class="metric"><div><div class="label">Estado de la nación</div><h2 id="nationHeader" style="margin:4px 0"></h2></div><span class="pill" id="termDate">Año 1 · Enero</span></div><div class="statgrid" style="margin-top:14px">
+   <div class="stat"><small>Aprobación</small><strong id="approval">56%</strong><div class="bar"><i id="approvalBar" style="width:56%"></i></div></div>
+   <div class="stat"><small>PIB nacional</small><strong id="gdp">$300B</strong><small id="gdpChange">+0,8% este trimestre</small></div>
+   <div class="stat"><small>Inflación</small><strong id="inflation">4,2%</strong><small>Variación anual</small></div>
+   <div class="stat"><small>Desempleo</small><strong id="unemployment">7,2%</strong><small>Fuerza laboral</small></div>
+  </div></div>
+  <div class="card span-8"><div class="eyebrow">Gestión de gobierno</div><h2>Decisiones del gabinete</h2><p class="small">Tus políticas afectan la economía, la estabilidad y la aprobación ciudadana.</p><div id="policyActions"></div></div>
+  <div class="card span-4"><div class="eyebrow">Finanzas públicas</div><h2 id="treasury">$18.5B</h2><div class="small">Tesoro disponible</div><div class="divider"></div><div class="rowitem"><span class="muted">Deuda pública</span><b id="debt">$120B</b></div><div class="rowitem"><span class="muted">Balance fiscal</span><b id="balance">+0,4%</b></div><div class="rowitem"><span class="muted">Estabilidad</span><b id="stability">72/100</b></div><div class="rowitem"><span class="muted">Mandato</span><b id="termLength">4 años</b></div><div class="rowitem"><span class="muted">Dificultad</span><b>Realista</b></div><button class="btn secondary" id="nextMonth" style="width:100%;margin-top:15px">Avanzar un mes →</button><button class="btn hidden" id="reelectionButton" style="width:100%;margin-top:9px">Iniciar campaña de reelección →</button></div>
+  <div class="card span-6"><div class="eyebrow">Indicadores ciudadanos</div><h3>Ánimo del país</h3><div id="citizenMood" class="list"></div></div>
+  <div class="card span-6"><div class="eyebrow">Últimos acontecimientos</div><h3>Informe presidencial</h3><div id="newsFeed" class="list"></div></div>
+ </div>
+</section>
+
+<section id="world" class="screen">
+ <div class="hero"><div class="eyebrow">Relaciones internacionales</div><h1>El mundo observa.</h1><p>Consulta países y abre canales diplomáticos. En esta versión inicial se muestran perfiles base; las negociaciones avanzadas se incorporarán después.</p></div>
+ <div class="card"><div class="field"><label>Buscar país</label><input id="countrySearch" placeholder="Escribe un país..."></div><div id="worldList" class="country-grid"></div></div>
+</section>
+</div>
+<nav class="nav" id="nav"><button class="active" data-screen="dashboard"><span>▦</span>Gobierno</button><button data-screen="world"><span>◎</span>Mundo</button><button data-screen="campaign"><span>◈</span>Campaña</button></nav>
+<script>
+const countries=[
+ {id:"CL",name:"Chile",flag:"🇨🇱",gdp:335,approval:54,inflation:4.2,unemployment:8.1,debt:115,treasury:18.5},
+ {id:"AR",name:"Argentina",flag:"🇦🇷",gdp:640,approval:46,inflation:28.0,unemployment:7.6,debt:280,treasury:12.0},
+ {id:"MX",name:"México",flag:"🇲🇽",gdp:1800,approval:51,inflation:4.5,unemployment:3.0,debt:650,treasury:85},
+ {id:"BR",name:"Brasil",flag:"🇧🇷",gdp:2200,approval:49,inflation:4.8,unemployment:7.5,debt:1600,treasury:110},
+ {id:"US",name:"Estados Unidos",flag:"🇺🇸",gdp:28700,approval:50,inflation:3.1,unemployment:4.0,debt:35000,treasury:900},
+ {id:"RU",name:"Rusia",flag:"🇷🇺",gdp:2200,approval:62,inflation:8.5,unemployment:3.2,debt:300,treasury:140},
+ {id:"CN",name:"China",flag:"🇨🇳",gdp:18500,approval:68,inflation:0.8,unemployment:5.1,debt:14500,treasury:1200},
+ {id:"CA",name:"Canadá",flag:"🇨🇦",gdp:2200,approval:52,inflation:2.7,unemployment:6.2,debt:1800,treasury:95},
+ {id:"GB",name:"Reino Unido",flag:"🇬🇧",gdp:3400,approval:48,inflation:2.5,unemployment:4.4,debt:3200,treasury:75},
+ {id:"FR",name:"Francia",flag:"🇫🇷",gdp:3100,approval:47,inflation:1.8,unemployment:7.4,debt:3300,treasury:70},
+ {id:"DE",name:"Alemania",flag:"🇩🇪",gdp:4600,approval:53,inflation:2.2,unemployment:3.5,debt:2800,treasury:90},
+ {id:"JP",name:"Japón",flag:"🇯🇵",gdp:4200,approval:50,inflation:2.6,unemployment:2.6,debt:9000,treasury:110},
+ {id:"IN",name:"India",flag:"🇮🇳",gdp:3900,approval:58,inflation:4.9,unemployment:7.8,debt:3000,treasury:150},
+ {id:"AU",name:"Australia",flag:"🇦🇺",gdp:1700,approval:55,inflation:3.0,unemployment:4.1,debt:900,treasury:65},
+ {id:"ZA",name:"Sudáfrica",flag:"🇿🇦",gdp:400,approval:44,inflation:5.2,unemployment:32,debt:300,treasury:16},
+ {id:"SA",name:"Arabia Saudita",flag:"🇸🇦",gdp:1100,approval:60,inflation:2.0,unemployment:5.0,debt:300,treasury:180},
+ {id:"TR",name:"Turquía",flag:"🇹🇷",gdp:1300,approval:45,inflation:45,unemployment:9.0,debt:500,treasury:35},
+ {id:"ES",name:"España",flag:"🇪🇸",gdp:1600,approval:50,inflation:2.8,unemployment:11.5,debt:1700,treasury:40}
+];
+let selected=countries[0],game=null;
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));}
+function money(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:1})+'B'}
+function clamp(n,a=0,b=100){return Math.max(a,Math.min(b,n))}
+function renderCountryChoices(){ $('countryChoices').innerHTML=countries.slice(0,7).map(c=>`<button class="country ${selected.id===c.id?'selected':''}" data-id="${c.id}"><span class="flag">${c.flag}</span><b>${c.name}</b><small>PIB ${money(c.gdp)}</small></button>`).join('');document.querySelectorAll('#countryChoices .country').forEach(b=>b.onclick=()=>{selected=countries.find(c=>c.id===b.dataset.id);renderCountryChoices()})}
+renderCountryChoices();
+function startCampaign(){
+ const name=$('candidateName').value.trim(),party=$('partyName').value.trim(),age=+$('candidateAge').value;
+ if(!name||!party||age<18||age>90){toast('Completa los datos del candidato.');return}
+ game={country:selected,name,party,age,profile:$('candidateProfile').value,termLength:4,difficulty:'realista',electionDue:false,day:1,totalDays:30,votes:32+(selected.approval-50)*.25,popularity:selected.approval,trust:45,funds:2,volunteers:1200,won:false,approval:56,gdp:selected.gdp,inflation:selected.inflation,unemployment:selected.unemployment,debt:selected.debt,treasury:selected.treasury,stability:72,month:1,year:1,news:[],mood:{economy:55,security:58,health:53,education:57}};
+ $('campaignTitle').textContent='La carrera de '+name;$('campaignIntro').textContent=`${name}, candidato/a por ${party}, inicia su campaña en ${selected.name}. Tienes 30 días para convencer al electorado.`;$('countryName').textContent=selected.name;$('countryFlag').textContent=selected.flag;
+ renderCampaign();show('campaign');toast('Campaña iniciada. ¡A convencer al país!');
+}
+const campaignMoves=[
+ {title:'Gira nacional',desc:'Recorre ciudades y conversa con votantes. Mejora la conexión ciudadana.',cost:.25,vote:2.5,pop:2,trust:1,vol:180},
+ {title:'Debate presidencial',desc:'Presenta tus propuestas ante todo el país. Alto impacto, resultado variable.',cost:.15,vote:3,pop:1,trust:2,vol:0},
+ {title:'Plan económico',desc:'Presenta un programa económico detallado y responsable.',cost:.35,vote:2,pop:0,trust:4,vol:80},
+ {title:'Encuentro ciudadano',desc:'Escucha demandas sociales y compromete medidas concretas.',cost:.20,vote:1.5,pop:3,trust:1,vol:120},
+ {title:'Organizar voluntariado',desc:'Fortalece la presencia territorial de tu candidatura.',cost:.10,vote:1,pop:1,trust:0,vol:400}
+];
+function renderCampaign(){
+ $('voteShare').textContent=clamp(game.votes,1,80).toFixed(1)+'%';$('voteBar').style.width=clamp(game.votes,0,100)+'%';$('daysLeft').textContent=(game.totalDays-game.day+1)+' días para votar';$('popularity').textContent=Math.round(game.popularity)+'%';$('trust').textContent=Math.round(game.trust)+'%';$('funds').textContent='$'+game.funds.toFixed(2)+'M';$('volunteers').textContent=game.volunteers.toLocaleString('es-CL');
+ $('campaignActions').innerHTML=campaignMoves.map((m,i)=>`<div class="choice" style="grid-column:span 6"><b>${m.title}</b><p>${m.desc}</p><div class="small">Costo: $${m.cost.toFixed(2)}M</div><button class="btn secondary" style="margin-top:8px;width:100%" onclick="doCampaign(${i})">Realizar acción</button></div>`).join('');
+ $('advanceDay').disabled=game.day>game.totalDays;$('holdElection').textContent=game.day>=game.totalDays?'Celebrar elecciones':'Celebrar elecciones ahora';
+}
+function doCampaign(i){let m=campaignMoves[i];if(game.funds<m.cost){toast('No tienes fondos suficientes.');return}game.funds-=m.cost;game.votes+=m.vote;game.popularity=clamp(game.popularity+m.pop);game.trust=clamp(game.trust+m.trust);game.volunteers+=m.vol;game.news.unshift(`${m.title}: la campaña gana impulso.`);renderCampaign();toast('Acción de campaña realizada.')}
+function advanceCampaignDay(){if(game.day>=game.totalDays){toast('Ya llegó el día de las elecciones.');return}game.day++;let drift=(game.popularity-50)*.018+(Math.random()-.48)*.55;game.votes=clamp(game.votes+drift,5,75);if(game.day%7===0){game.funds+=.12;game.news.unshift('Nuevo sondeo nacional publicado.');}renderCampaign()}
+function holdElection(){let turnout=68+(Math.random()*8-4),bonus=(game.trust-50)*.08+(game.popularity-50)*.12+(game.volunteers/1000)*.25;let result=clamp(game.votes+bonus+(Math.random()*8-4),5,85);if(result>=50){game.won=true;game.electionDue=false;game.year=1;game.month=1;game.approval=clamp(48+(result-45)*.55);game.news.unshift(`Victoria electoral: ${game.name} gana con ${result.toFixed(1)}% de los votos. Comienza un nuevo mandato de cuatro años.`);show('dashboard');renderDashboard();toast('¡Victoria! Comienza tu nuevo mandato.')}else{game.news.unshift(`Derrota electoral: la candidatura obtuvo ${result.toFixed(1)}%.`);toast('No alcanzaste la mayoría. Puedes reiniciar la partida.');$('campaignIntro').textContent=`La elección terminó con ${result.toFixed(1)}% de los votos y una participación estimada de ${turnout.toFixed(1)}%. Reinicia para intentar otra campaña.`;$('holdElection').textContent='Elección finalizada';$('holdElection').disabled=true;}}
+const policies=[
+ {title:'Inversión en infraestructura',desc:'Acelera obras públicas y empleo; requiere gasto fiscal.',cost:1.2,approval:2,gdp:.7,debt:.8,stability:1,mood:'economy',moodVal:3},
+ {title:'Programa de salud pública',desc:'Amplía atención primaria y reduce presión social.',cost:1.0,approval:2.5,gdp:.1,debt:.6,stability:1,mood:'health',moodVal:5},
+ {title:'Reforma tributaria moderada',desc:'Mejora ingresos fiscales, pero genera resistencia inicial.',cost:-.8,approval:-1,gdp:.2,debt:-1.0,stability:-1,mood:'economy',moodVal:-1},
+ {title:'Plan nacional de seguridad',desc:'Refuerza prevención, policías y coordinación territorial.',cost:1.1,approval:1.5,gdp:0,debt:.7,stability:2,mood:'security',moodVal:4},
+ {title:'Modernización educativa',desc:'Invierte en escuelas, formación docente y tecnología.',cost:1.3,approval:2,gdp:.3,debt:.9,stability:1,mood:'education',moodVal:4}
+];
+function renderDashboard(){
+ $('presidentGreeting').textContent='Presidente '+game.name;$('presidentSub').textContent=`${game.country.name} · ${game.party} · mandato iniciado tras una elección democrática.`;$('nationHeader').textContent=game.country.flag+' '+game.country.name;$('termDate').textContent=`Año ${game.year} de 4 · ${['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][game.month-1]}`;$('termLength').textContent='4 años';$('reelectionButton').classList.toggle('hidden',!game.electionDue);
+ $('approval').textContent=Math.round(game.approval)+'%';$('approvalBar').style.width=game.approval+'%';$('gdp').textContent=money(game.gdp);$('gdpChange').textContent=(game.gdpGrowth>=0?'+':'')+(game.gdpGrowth||.8).toFixed(1)+'% este trimestre';$('inflation').textContent=game.inflation.toFixed(1)+'%';$('unemployment').textContent=game.unemployment.toFixed(1)+'%';$('treasury').textContent=money(game.treasury);$('debt').textContent=money(game.debt);$('balance').textContent=(game.balance||.4).toFixed(1)+'%';$('stability').textContent=Math.round(game.stability)+'/100';
+ $('policyActions').innerHTML=policies.map((p,i)=>`<div class="rowitem"><div><b>${p.title}</b><div class="small">${p.desc}</div></div><button class="btn secondary" onclick="applyPolicy(${i})">${p.cost<0?'Aplicar':'Invertir'}</button></div>`).join('');
+ $('citizenMood').innerHTML=Object.entries({Economía:game.mood.economy,Seguridad:game.mood.security,Salud:game.mood.health,Educación:game.mood.education}).map(([k,v])=>`<div><div class="metric"><span>${k}</span><b>${v}/100</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+ $('newsFeed').innerHTML=(game.news.slice(0,5).length?game.news.slice(0,5):['El gabinete ha iniciado sus funciones.']).map(n=>`<div class="rowitem"><span class="small">${n}</span></div>`).join('');
+}
+function applyPolicy(i){let p=policies[i];if(p.cost>0&&game.treasury<p.cost){toast('El tesoro no tiene fondos suficientes.');return}game.treasury-=p.cost;game.approval=clamp(game.approval+p.approval);game.gdp+=p.gdp;game.debt+=p.debt;game.stability=clamp(game.stability+p.stability);game.mood[p.mood]=clamp(game.mood[p.mood]+p.moodVal);game.news.unshift(`Política aprobada: ${p.title}.`);renderDashboard();toast('Política implementada. Sus efectos se reflejan en el país.')}
+function nextMonth(){
+ if(game.electionDue){toast('Debes iniciar la campaña de reelección.');return}
+ game.month++;if(game.month>12){game.month=1;game.year++}
+ let growth=.2+(game.mood.economy-50)*.012+(Math.random()-.5)*.3;
+ // Dificultad realista: las decisiones tienen efectos graduales y los indicadores también sufren shocks moderados.
+ game.gdp*=1+growth/100;
+ game.inflation=clamp(game.inflation+(Math.random()-.48)*.35,0,60);
+ game.unemployment=clamp(game.unemployment+(Math.random()-.55)*.25,1,35);
+ game.treasury+=.35-growth*.15;
+ game.approval=clamp(game.approval+(game.stability-60)*.025+(Math.random()-.5)*2);
+ game.news.unshift(`Informe mensual: PIB ${growth>=0?'creció':'retrocedió'} ${Math.abs(growth).toFixed(1)}%.`);
+ if(game.year>=4 && game.month===12){
+   game.electionDue=true;
+   game.news.unshift('El mandato de cuatro años ha concluido. La autoridad electoral convoca elecciones presidenciales.');
+   toast('¡Fin del mandato! Debes decidir si buscas la reelección.');
+ }else{toast('Ha avanzado un mes de gobierno.')}
+ renderDashboard();
+}
+function beginReelection(){
+ game.day=1;game.totalDays=30;game.votes=clamp(28+(game.approval-50)*.35,10,70);
+ game.popularity=game.approval;game.trust=clamp(game.stability*.65+game.approval*.35);
+ game.funds=2.5;game.volunteers=1400;game.won=false;game.electionDue=false;
+ $('campaignTitle').textContent='Campaña de reelección';
+ $('campaignIntro').textContent=`Presidente ${game.name}, tu mandato terminó. Defiende tu gestión y busca un nuevo mandato de cuatro años.`;
+ renderCampaign();show('campaign');toast('Comienza la campaña de reelección.');
+}
+function renderWorld(filter=''){let list=countries.filter(c=>c.name.toLowerCase().includes(filter.toLowerCase()));$('worldList').innerHTML=list.map(c=>`<div class="country"><span class="flag">${c.flag}</span><b>${c.name}</b><small>PIB ${money(c.gdp)} · Inflación ${c.inflation}%</small><div class="small" style="margin-top:6px">Relación: ${c.id===game?.country.id?'País propio':'Sin establecer'}</div></div>`).join('')}
+$('startCampaign').onclick=startCampaign;$('advanceDay').onclick=advanceCampaignDay;$('holdElection').onclick=holdElection;$('nextMonth').onclick=nextMonth;$('reelectionButton').onclick=beginReelection;$('countrySearch').addEventListener('input',e=>renderWorld(e.target.value));
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{if(!game){toast('Primero inicia una partida.');return}if(b.dataset.screen==='campaign'&&!game.won){show('campaign');renderCampaign()}else if(b.dataset.screen==='campaign'){toast('La campaña electoral ya terminó.')}else if(b.dataset.screen==='dashboard'){if(!game.won){toast('Primero debes ganar las elecciones.');return}show('dashboard')}else{show('world');renderWorld() }});
+function save(){if(game){localStorage.setItem('worldPresidentSave',JSON.stringify(game))}}
+function load(){try{let raw=localStorage.getItem('worldPresidentSave');if(!raw)return;let g=JSON.parse(raw);let c=countries.find(x=>x.id===g.country.id);if(c){game={...g,country:c};selected=c;if(game.won){show('dashboard');renderDashboard()}else{show('campaign');renderCampaign()}toast('Partida recuperada automáticamente.')}}catch(e){}}
+setInterval(save,1500);window.addEventListener('beforeunload',save);
+load();
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>\n</body></html>
